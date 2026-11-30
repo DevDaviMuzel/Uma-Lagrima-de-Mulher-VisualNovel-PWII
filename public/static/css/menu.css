@@ -39,7 +39,7 @@
 /* ---------- botão Jogar ---------- */
 .btn-jogar {
   position: relative; display: block; margin-top: .75rem; text-decoration: none;
-  width: clamp(240px, 38vw, 440px);
+  width: clamp(150px, 25vw, 350px);
   filter: drop-shadow(0 10px 16px rgba(0,0,0,.5));
   transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .35s ease;
 }

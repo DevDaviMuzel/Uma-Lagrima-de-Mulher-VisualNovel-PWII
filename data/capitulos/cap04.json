@@ -19,6 +19,21 @@
     {"t": "fala", "quem": "Pretendente", "p": "pretendente", "pos": "dir", "txt": "Ah! Aí está você, Rosalina. A senhorita me concederia uma dança?"},
     {"t": "narra", "txt": "Ele diz isso estendendo a mão para ela."},
     {"t": "fala", "quem": "Rosalina", "p": "rosalina", "pos": "esq", "txt": "Adoraria dançar com você, entretanto me encontro muitíssimo ocupada... até breve."},
+    {"t": "narra", "txt": "(Rosalina parte para seu quarto, cansada de lidar com seus pretendentes barulhentos)"},
+    {"t": "narra", "txt": "(Maffei escuta barulhos nos arbustos da área externa e antes que consiga ao menos reagir… Miguel avança como um predador no pescoço de seu mais odiado óbice)"},
+    {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Velho amaldiçoado! Mau! Ambicioso! És o único obstáculo de minha ventura! És a minha asa negra! O meu pesadelo! A minha raiva! A minha desgraça! O meu ódio! O meu mal! O meu crime! Morra!"},
+    {"t": "narra", "txt": "(Maffei debate por alguns instantes, até finalmente dar seu último suspiro em direção ao vazio. Miguel cospe no corpo já desalmado do velho para só aí fugir se abrigando em meio às sombras, satisfeito por finalmente suplantar seu maior incômodo)"},
+    {"t": "narra", "txt": "(Rosalina passou os ultimos dias deitada refletindo, triste pela morte do pai. Incrédula, tentava não pensar muito em Maffei… De repente, escutou alguém batendo em sua janela… E, para sua surpresa, era Miguel. Ele adentrou o quarto, sorrindo como nunca havia visto antes)"},
+    {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Oh, Rosalina! Como sou feliz em ver-te mais uma vez!"},
+    {"t": "fala", "quem": "Rosalina", "p": "rosalina", "pos": "esq", "txt": "M-Miguel?! O que faz aqui? Era pra você estar morto!"},
+    {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Eu sobrevivi, minha querida!"},
+    {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Agora que Maffei se foi podemos ficar juntos! lembre que diante de ti tens um escravo leal que te acompanhará!"},
+    {"t": "fala", "quem": "Rosalina", "p": "rosalina", "pos": "esq", "txt": "Fico lisonjeada, Miguel! Entretanto de tal vontade não poderei desfrutar… Com a morte de meu pai vieram as dívidas que tomaram toda nossa riqueza."},
+    {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Ora, mas isto é motivo de comemoração! Poderemos retornar a Lipari e viver juntos lá, felizes como antes!"},
+    {"t": "fala", "quem": "Rosalina", "p": "rosalina", "pos": "esq", "txt": "Seria lindo… Oh, que infortúnio, que desventura, querido Miguel! Há pouco tomei veneno (Ela diz apontando para um copo ao lado). Foi Deus que te mandou para me ajudares a morrer! Foi um bom anjo que te conduziu! Eu já contava contigo! Oh! não morria sem tu chegares!"},
+    {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "M-Mas não pode ser, Rosalina… Só pode estar brincando, não podes morrer ainda! (Miguel entra em desespero e começa a chorar) Temos tanto o que viver, nosso futuro nos reserva tantos momentos, tantas flores… Não me abandone!"},
+
+
     {"t": "fim"}
   ]
 }
