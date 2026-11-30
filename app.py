@@ -4,7 +4,7 @@ from flask import Flask, jsonify, render_template
 
 from capitulos import CapituloInvalido, carregar_capitulo
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public/static", static_url_path="/static")
 # Troque em produção (variável de ambiente SECRET_KEY)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-troque-isto")
 
