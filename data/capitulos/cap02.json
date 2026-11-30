@@ -24,10 +24,33 @@
     {"t": "fala", "quem": "Rosalina", "p": "rosalina", "pos": "esq", "txt": "Pai! Por favor! Não faça isso!"},
     {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "Calada, Rosalina."},
     {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Ei! Me solte!"},
+   
+    {"t": "ir", "vai": "penhasco"},
+    {"r": "penhasco", "t": "cenario", "nome": "cena1"},
     {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "Garoto infeliz, pobre imundo, o que fazia perto de minha filha!"},
     {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Me largue, senhor! O senhor entendeu tudo errado!"},
     {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "Seu maldito! Eu vou acabar com você agora, darei um fim nesse romance idiota de vocês dois!"},
-    {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Não! Me solte!"},
+    
+    {"t": "escolha", "pergunta": "O que Miguel irá responder?", "opcoes": [
+      {"txt": "Não! Me solte!", "vai": "a"},
+      {"txt": "Não se atreva a me encostar!", "vai": "b"},
+      {"txt": "Velho maldito!", "vai": "c"}
+    ]},
+    
+    {"r": "a", "t": "narra", "txt": "(Sem tempo de reação, Miguel é empurrado do penhasco)"},
+    {"t": "ir", "vai": "cutscene"},
+    {"r": "b", "t": "narra", "txt": "(Miguel soca o rosto de Maffei que, tomado por ódio chuta Miguel em direção as ondas)"},
+    {"t": "ir", "vai": "cutscene"},
+    {"r": "c", "t": "narra", "txt": "(Miguel e Maffei entram em uma luta corporal intensa. Ensopados de suor e chuva, a luta culmina em Miguel sendo jogado pelo penhasco)"},
+    {"t": "ir", "vai": "cutscene"},
+
+    {"r": "cutscene", "t": "cenario", "nome": "casaRosalina"},
+    {"t": "narra", "txt": "(Miguel cai no mar e desaparece entre as ondas, enquanto Maffei retorna para casa, satisfeito por ter se livrado de seu incômodo)"},
+    {"t": "narra", "txt": "(Rosalina, desesperada, corre até a beira do penhasco e observa o mar, sem saber se Miguel sobreviveu ou não)"},
+    {"t": "narra", "txt": "(Rosalina passa dias em desespero, sem notícias de Miguel. Ela se sente culpada pelo que aconteceu e teme que ele tenha morrido)"},
+    {"t": "narra", "txt": "(Enquanto isso, Miguel luta para sobreviver no mar, enfrentando ondas e correntes fortes. Ele consegue se agarrar a um pedaço de madeira e é levado para uma ilha próxima)"},
+    {"t": "narra", "txt": "(Miguel acorda na ilha, exausto e ferido. Ele percebe que está sozinho e começa a procurar por comida e abrigo)"},
+    {"t": "narra", "txt": "(Miguel passa dias na ilha, sobrevivendo com o que encontra. Ele pensa em Rosalina e promete a si mesmo que voltará para ela)"},
     {"t": "fim"}
   ]
 }

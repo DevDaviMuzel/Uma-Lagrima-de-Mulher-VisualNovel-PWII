@@ -45,11 +45,15 @@
 }
 .btn-jogar img { display: block; width: 100%; height: auto; }
 
-/* faixa de brilho que atravessa a placa vermelha */
+/* faixa de brilho que atravessa a fita.
+   A própria imagem do botão serve de máscara: o feixe cobre o botão inteiro,
+   mas só aparece onde o desenho tem pixels opacos, então segue o contorno da fita. */
 .btn-jogar::after {
-  content: ""; position: absolute; inset: 24% 15% 23% 24%; border-radius: 7% / 22%; pointer-events: none;
+  content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(105deg, transparent 35%, rgba(255,236,190,.8) 50%, transparent 65%);
   background-size: 250% 100%; background-position: 130% 0;
+  -webkit-mask: url("../img/botao-jogar.webp") center / 100% 100% no-repeat;
+          mask: url("../img/botao-jogar.webp") center / 100% 100% no-repeat;
   mix-blend-mode: overlay; opacity: 0;
 }
 

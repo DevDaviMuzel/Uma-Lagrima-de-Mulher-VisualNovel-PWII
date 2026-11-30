@@ -1,4 +1,0 @@
-Sprites de personagens (opcionais).
-Nome do arquivo = valor de "p" na fala/sprite, em .webp com fundo transparente (ex.: 900x1400).
-Ex.: p "miguel" -> miguel.webp
-Sem o arquivo, o sprite simplesmente não aparece (o nome continua na caixa de texto).
