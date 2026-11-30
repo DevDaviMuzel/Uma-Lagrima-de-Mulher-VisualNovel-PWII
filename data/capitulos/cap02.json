@@ -1,0 +1,33 @@
+{
+  "id": 2,
+  "parte": "Parte II",
+  "titulo": "A Casa",
+  "proximo": 3,
+  "passos": [
+    {"t": "cenario", "nome": "casaRosalina"},
+    {"t": "musica", "arq": "tema2.mp3"},
+    {"t": "narra", "txt": "Após longos meses de puro romance e grandes juras de amor entre Rosalina e Miguel, o pai de Rosalina retorna à ilha sem avisos."},
+    {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "Rosalina? Estou de volta!"},
+    {"t": "fala", "quem": "Rosalina", "p": "rosalina", "pos": "esq", "txt": "...😱"},
+    {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "😨"},
+    {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "Miguel?"},
+    {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "Espere, o que está acontecendo aqui?"},
+    {"t": "fala", "quem": "Rosalina", "p": "rosalina", "pos": "esq", "txt": "Pai! Não é nada que o senhor estava pensando, Miguel só estava de passagem!"},
+    {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "Eu já lhe falei para ficar longe desse garoto!"},
+    {"t": "escolha", "pergunta": "O que Miguel irá responder?", "opcoes": [
+      {"txt": "Eu somente estava de passagem!"},
+      {"txt": "Rosalina precisava de ajuda para consertar uma pia!"},
+      {"txt": "Acho melhor eu ir embora..."}
+    ]},
+    {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "..."},
+    {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "Eu mesmo resolverei isso!"},
+    {"t": "fala", "quem": "Rosalina", "p": "rosalina", "pos": "esq", "txt": "Pai! Por favor! Não faça isso!"},
+    {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "Calada, Rosalina."},
+    {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Ei! Me solte!"},
+    {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "Garoto infeliz, pobre imundo, o que fazia perto de minha filha!"},
+    {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Me largue, senhor! O senhor entendeu tudo errado!"},
+    {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "Seu maldito! Eu vou acabar com você agora, darei um fim nesse romance idiota de vocês dois!"},
+    {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Não! Me solte!"},
+    {"t": "fim"}
+  ]
+}

@@ -1,0 +1,4 @@
+Imagens de cenário (opcionais).
+Nome do arquivo = valor de "nome" no passo cenario, em .webp, proporção 16:9 (ex.: 1920x1080).
+Ex.: cenario "lipari-dia" -> lipari-dia.webp
+Sem a imagem, o jogo usa o degradê definido em static/css/jogo.css.

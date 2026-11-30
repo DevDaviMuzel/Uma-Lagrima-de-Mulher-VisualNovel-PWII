@@ -1,0 +1,24 @@
+{
+  "id": 4,
+  "parte": "Parte IV",
+  "titulo": "Aniversário de Rosalina",
+  "proximo": null,
+  "passos": [
+    {"t": "cenario", "nome": "salao-napoles"},
+    {"t": "musica", "arq": "tema3.mp3"},
+    {"t": "narra", "txt": "Meses se passam, e enquanto Miguel tentava em vão seguir em frente na pequena ilha, Rosalina vivia uma vida de luxo em Nápoles cercada de festas e bailes."},
+    {"t": "narra", "txt": "Aniversário de Rosalina."},
+    {"t": "fala", "quem": "Convidado", "p": "npc", "pos": "dir", "txt": "Rosalina! Está mais bela do que jamais fora, está preparada para escolher seu marido? Fiquei sabendo que existem muitos pretendentes interessados na senhorita hoje!"},
+    {"t": "fala", "quem": "Rosalina", "p": "rosalina", "pos": "esq", "txt": "Assim espero... treinei tanto a valsa para hoje, quero impressionar a todos..."},
+    {"t": "fala", "quem": "Convidado", "p": "npc", "pos": "dir", "txt": "Pode ter certeza que você vai..."},
+    {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "Rosalina!"},
+    {"t": "fala", "quem": "Rosalina", "p": "rosalina", "pos": "esq", "txt": "Papai!"},
+    {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "Filha querida, sairei para fumar meu cachimbo, continue a receber os convidados por mim."},
+    {"t": "fala", "quem": "Rosalina", "p": "rosalina", "pos": "esq", "txt": "Sem problemas, papai. Farei o que manda."},
+    {"t": "narra", "txt": "Maffei se dirige à área externa para fumar."},
+    {"t": "fala", "quem": "Pretendente", "p": "pretendente", "pos": "dir", "txt": "Ah! Aí está você, Rosalina. A senhorita me concederia uma dança?"},
+    {"t": "narra", "txt": "Ele diz isso estendendo a mão para ela."},
+    {"t": "fala", "quem": "Rosalina", "p": "rosalina", "pos": "esq", "txt": "Adoraria dançar com você, entretanto me encontro muitíssimo ocupada... até breve."},
+    {"t": "fim"}
+  ]
+}

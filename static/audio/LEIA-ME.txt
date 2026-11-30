@@ -1,0 +1,14 @@
+ARQUIVOS DE ÁUDIO DO MENU
+
+Adicione nesta pasta estes dois arquivos (formato MP3):
+
+1. musica-menu.mp3  -> música de fundo em loop, iniciada quando o menu aparece.
+2. menucursor.mp3   -> efeito curto reproduzido ao passar o cursor sobre o botão Jogar.
+
+Os arquivos de áudio não estavam presentes no ZIP recebido. Por isso, o código já está
+configurado, mas os sons só serão reproduzidos depois que você adicionar os arquivos com
+esses nomes exatos. Se seus arquivos tiverem outro formato ou nome, ajuste o atributo
+src dos elementos <audio> em templates/Menu.html.
+
+Observação: navegadores podem bloquear a reprodução automática com som. O código tenta
+iniciar a música quando o menu aparece e tenta novamente na primeira interação do usuário.

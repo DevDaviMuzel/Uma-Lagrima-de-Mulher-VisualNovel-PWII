@@ -1,0 +1,81 @@
+:root {
+  --noite: #0b0305;
+  --vinho: #4a0b17;
+  --vinho-vivo: #8e1b2c;
+  --ouro: #d9b66a;
+  --ouro-claro: #f2dca0;
+  --creme: #f5ead2;
+  --fonte: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--noite);
+  color: var(--creme);
+  font-family: var(--fonte);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body:not(.carregado) { overflow: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ouro-claro); outline-offset: 6px; }
+
+/* ---------- tela de carregamento: vinho na taça ---------- */
+#carregando {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-content: center; justify-items: center; gap: 1rem;
+  background: radial-gradient(circle at 50% 45%, #2a0b12 0, var(--noite) 70%);
+  transition: opacity .7s ease, visibility 0s .7s;
+}
+.carregado #carregando { opacity: 0; visibility: hidden; }
+
+.taca { height: min(58vh, 420px); width: auto; aspect-ratio: 300 / 410; overflow: visible; }
+.carregando__texto {
+  margin: 0; font-style: italic; font-size: 1.4rem; letter-spacing: .04em;
+  color: var(--ouro-claro); animation: pulsar 1.8s ease-in-out infinite;
+}
+@keyframes pulsar { 50% { opacity: .45; } }
+
+.vidro  { fill: rgba(255,255,255,.05); stroke: rgba(245,234,210,.8); stroke-width: 2.5; stroke-linejoin: round; }
+.borda  { fill: none; stroke: rgba(245,234,210,.8); stroke-width: 2; }
+.brilho { fill: none; stroke: rgba(255,255,255,.35); stroke-width: 2.5; stroke-linecap: round; }
+
+.garrafa__vidro  { fill: #1f3d2c; stroke: rgba(255,255,255,.15); stroke-width: 1.5; }
+.garrafa__rotulo { fill: var(--creme); opacity: .9; }
+.garrafa__lacre  { fill: var(--vinho-vivo); }
+
+/* A garrafa começa quase deitada e vai se levantando enquanto esvazia */
+.garrafa {
+  transform-box: view-box; transform-origin: 0 0;
+  transform: translate(150px, 140px) rotate(215deg);
+  animation: inclinar 3.2s .2s ease-in-out both;
+}
+@keyframes inclinar {
+  from { transform: translate(150px, 140px) rotate(255deg); opacity: 0; }
+  10%  { opacity: 1; }
+  to   { transform: translate(150px, 140px) rotate(215deg); opacity: 1; }
+}
+
+.fio {
+  transform-box: fill-box; transform-origin: 50% 0;
+  animation: fio 3.2s .35s both;
+}
+@keyframes fio {
+  0%   { transform: scale(1, 0); }
+  8%   { transform: scale(1, 1); }
+  88%  { transform: scale(1, 1); }
+  97%, 100% { transform: scale(0, 1); }
+}
+
+.nivel { transform: translateY(62px); animation: encher 2.4s .7s cubic-bezier(.3,.6,.4,1) forwards; }
+@keyframes encher { to { transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  #carregando { transition: none; }
+  .garrafa { animation: none; }
+  .fio { animation: none; transform: scale(0, 1); }
+  .nivel { animation: none; transform: none; }
+  .carregando__texto { animation: none; }
+}

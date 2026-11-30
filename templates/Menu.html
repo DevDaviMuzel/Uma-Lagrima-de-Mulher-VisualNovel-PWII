@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block css %}
+  <link rel="preload" as="image" href="{{ url_for('static', filename='img/fundo.webp') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/menu.css') }}">
+{% endblock %}
+
+{% block js %}
+  <script src="{{ url_for('static', filename='js/menu.js') }}" defer></script>
+{% endblock %}
+
+{% block conteudo %}
+  <!-- fundo em camadas: a foto e a luz acompanham o cursor (ver js/menu.js) -->
+  <div class="cenario" aria-hidden="true">
+    <div class="camada camada--foto"></div>
+    <div class="camada camada--luz"></div>
+  </div>
+
+  <main class="menu">
+    <h1 class="menu__titulo">
+      <img src="{{ url_for('static', filename='img/titulo.webp') }}" alt="Uma Lágrima de Mulher" width="1400" height="475">
+    </h1>
+    <p class="menu__sub">Uma visual novel inspirada no romance de Aluísio Azevedo</p>
+
+    <a class="btn-jogar" href="{{ url_for('jogar') }}">
+      <img src="{{ url_for('static', filename='img/botao-jogar.webp') }}" alt="Jogar" width="1100" height="379">
+    </a>
+  </main>
+
+  <!-- Áudios do menu: coloque os arquivos correspondentes em static/audio/. -->
+  <audio
+    id="musica-menu"
+    src="{{ url_for('static', filename='audio/musica-menu.mp3') }}"
+    preload="auto"
+    loop
+  ></audio>
+  <audio
+    id="sfx-menucursor"
+    src="{{ url_for('static', filename='audio/menucursor.mp3') }}"
+    preload="auto"
+  ></audio>
+{% endblock %}

@@ -1,0 +1,29 @@
+{
+  "id": 3,
+  "parte": "Parte I",
+  "titulo": "Título do capítulo",
+  "proximo": 4,
+  "_ajuda": "MODELO: copie para capNN.json (NN = id com 2 dígitos), troque o conteúdo e rode: python capitulos.py",
+  "passos": [
+    {"t": "cenario", "nome": "lipari-dia"},
+    {"t": "musica", "arq": "tema-lipari.mp3"},
+    {"t": "narra", "txt": "Texto de narração (aparece em itálico, sem nome)."},
+    {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Fala de personagem. 'p' (sprite) e 'pos' (esq|centro|dir) são opcionais."},
+    {"t": "sfx", "arq": "onda.mp3"},
+    {"t": "flag", "set": {"visitou_casa": 1}},
+    {"t": "escolha", "pergunta": "Pergunta opcional exibida na caixa", "opcoes": [
+      {"txt": "Opção A", "soma": {"afeto": 1}, "vai": "a"},
+      {"txt": "Opção B", "vai": "b"}
+    ]},
+    {"r": "a", "t": "narra", "txt": "Ramo A. TODO ramo termina com 'ir' para o ponto de união."},
+    {"t": "ir", "vai": "uniao"},
+    {"r": "b", "t": "narra", "txt": "Ramo B."},
+    {"t": "ir", "vai": "uniao"},
+    {"r": "uniao", "t": "narra", "txt": "Ponto de união dos ramos."},
+    {"t": "ir", "vai": "terno", "se": {"chave": "afeto", "min": 1}},
+    {"t": "narra", "txt": "Ramo condicional: só chega aqui quem tem afeto menor que 1."},
+    {"t": "ir", "vai": "fim"},
+    {"r": "terno", "t": "narra", "txt": "Ramo condicional: quem tem afeto >= 1 cai aqui."},
+    {"r": "fim", "t": "fim"}
+  ]
+}

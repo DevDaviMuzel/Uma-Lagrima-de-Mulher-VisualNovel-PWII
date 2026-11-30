@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block titulo %}Jogar - Uma Lágrima de Mulher{% endblock %}
+
+{% block css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/jogo.css') }}">
+{% endblock %}
+
+{% block js %}
+  <script src="{{ url_for('static', filename='js/engine.js') }}" defer></script>
+{% endblock %}
+
+{% block conteudo %}
+  <div id="jogo"
+       data-api="{{ url_for('api_capitulo', cid=0)[:-1] }}"
+       data-static="{{ url_for('static', filename='x')[:-1] }}">
+    <div id="palco" class="palco" aria-hidden="true"></div>
+    <img id="sprite" class="sprite" alt="" hidden>
+
+    <nav class="hud" aria-label="Controles do jogo">
+      <a class="hud__btn" href="{{ url_for('menu') }}">Menu</a>
+      <button id="btn-mudo" class="hud__btn" type="button" aria-pressed="false">Som: ligado</button>
+      <button id="btn-novo" class="hud__btn" type="button">Recomeçar</button>
+    </nav>
+
+    <div id="escolhas" class="escolhas" hidden></div>
+
+    <section id="caixa" class="caixa" aria-live="polite" hidden>
+      <p id="nome" class="caixa__nome" hidden></p>
+      <p id="texto" class="caixa__texto"></p>
+      <span id="seta" class="caixa__seta" aria-hidden="true" hidden>▼</span>
+    </section>
+
+    <div id="cartela" class="cartela" hidden>
+      <p id="cartela-parte" class="cartela__parte"></p>
+      <h1 id="cartela-titulo" class="cartela__titulo"></h1>
+      <a id="cartela-link" class="cartela__link" href="{{ url_for('menu') }}" hidden>Voltar ao menu</a>
+    </div>
+
+    <p id="msg" class="msg" role="alert" hidden></p>
+    <audio id="musica" preload="none" loop></audio>
+  </div>
+{% endblock %}

@@ -1,0 +1,39 @@
+<div id="carregando" role="status" aria-label="Carregando">
+  <svg class="taca" viewBox="0 0 300 410" aria-hidden="true">
+    <defs>
+      <linearGradient id="vinho" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#a3263a"/>
+        <stop offset="1" stop-color="#4a0b17"/>
+      </linearGradient>
+      <clipPath id="bojo">
+        <path d="M100 250 C100 310 120 345 150 345 C180 345 200 310 200 250 Z"/>
+      </clipPath>
+    </defs>
+
+    <!-- garrafa inclinada (a origem do desenho é a boca da garrafa) -->
+    <g class="garrafa">
+      <path class="garrafa__vidro" d="M-7 0 H7 V36 C7 54 24 58 24 80 V142 Q24 150 16 150 H-16 Q-24 150 -24 142 V80 C-24 58 -7 54 -7 36 Z"/>
+      <rect class="garrafa__rotulo" x="-24" y="92" width="48" height="34" rx="2"/>
+      <rect class="garrafa__lacre" x="-8.5" y="0" width="17" height="8" rx="2"/>
+    </g>
+
+    <!-- fio de vinho -->
+    <rect class="fio" x="147.5" y="144" width="5" height="200" fill="url(#vinho)"/>
+
+    <!-- vinho subindo dentro do bojo -->
+    <g clip-path="url(#bojo)">
+      <g class="nivel">
+        <rect x="90" y="290" width="120" height="70" fill="url(#vinho)"/>
+        <ellipse cx="150" cy="290" rx="62" ry="5" fill="#c0455c" opacity=".65"/>
+      </g>
+    </g>
+
+    <!-- taça -->
+    <path class="vidro" d="M100 250 C100 310 120 345 150 345 C180 345 200 310 200 250 Z"/>
+    <ellipse class="borda" cx="150" cy="250" rx="50" ry="7"/>
+    <rect class="vidro" x="146.5" y="344" width="7" height="42" rx="3"/>
+    <ellipse class="vidro" cx="150" cy="389" rx="40" ry="7"/>
+    <path class="brilho" d="M110 264 C111 296 122 320 137 332"/>
+  </svg>
+  <p class="carregando__texto">Servindo a história…</p>
+</div>
