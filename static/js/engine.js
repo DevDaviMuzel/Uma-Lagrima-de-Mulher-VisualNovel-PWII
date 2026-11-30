@@ -44,19 +44,51 @@
     const v = E.vis;
     ui.palco.dataset.cenario = v.cenario || "";
     ui.palco.style.setProperty("--img", v.cenario ? `url("${BASE_STATIC}img/cenarios/${encodeURIComponent(v.cenario)}.webp")` : "none");
-    if (v.sprite) {
-      if (ui.sprite.dataset.p !== v.sprite.p) {
-        ui.sprite.dataset.p = v.sprite.p;
-        ui.sprite.src = `${BASE_STATIC}img/personagens/${encodeURIComponent(v.sprite.p)}.webp`;
-      }
-      ui.sprite.dataset.pos = v.sprite.pos || "centro";
-      ui.sprite.hidden = false;
-    } else {
-      delete ui.sprite.dataset.p;
-      ui.sprite.removeAttribute("src");
-      ui.sprite.hidden = true;
-    }
+    aplicarSprite(v.sprite);
     tocarMusica(v.musica);
+  }
+
+  // Troca de sprite sem "fantasma": o antigo some na hora e o novo só aparece (já na posição certa) depois de carregado e decodificado.
+  let seqSprite = 0;
+  const urlSprite = (p) => `${BASE_STATIC}img/personagens/${encodeURIComponent(p)}.webp`;
+  function aplicarSprite(s) {
+    const img = ui.sprite;
+    const minha = ++seqSprite; // invalida carregamentos anteriores ainda pendentes
+    if (!s) {
+      delete img.dataset.p;
+      img.removeAttribute("src");
+      img.hidden = true;
+      return;
+    }
+    const pos = s.pos || "centro";
+    if (img.dataset.p === s.p && img.getAttribute("src")) { // mesmo personagem: só muda de lado
+      img.dataset.pos = pos;
+      img.hidden = false;
+      return;
+    }
+    img.hidden = true;
+    img.removeAttribute("src");
+    img.dataset.p = s.p;
+    const url = urlSprite(s.p);
+    const pronto = new Image();
+    pronto.src = url;
+    const mostrar = () => {
+      if (minha !== seqSprite) return; // chegou outro sprite enquanto este carregava
+      img.dataset.pos = pos;
+      img.src = url;
+      img.hidden = false;
+    };
+    const falhou = () => { if (minha === seqSprite) img.hidden = true; }; // arquivo ainda não existe
+    if (typeof pronto.decode === "function") pronto.decode().then(mostrar, falhou);
+    else { pronto.onload = mostrar; pronto.onerror = falhou; }
+  }
+
+  // Baixa os sprites do capítulo de antemão, para a troca ser instantânea.
+  const pre = new Set();
+  function precarregarSprites(passos) {
+    for (const p of passos) {
+      if (typeof p.p === "string" && p.p && !pre.has(p.p)) { pre.add(p.p); new Image().src = urlSprite(p.p); }
+    }
   }
   ui.sprite.addEventListener("error", () => { ui.sprite.hidden = true; }); // arquivo ainda não existe
 
@@ -271,6 +303,7 @@
     }
     E.cap = cap;
     E.passos = cap.passos;
+    precarregarSprites(cap.passos);
     E.rotulos = Object.create(null);
     cap.passos.forEach((p, k) => { if (p.r) E.rotulos[p.r] = k; });
     E.i = Number.isInteger(i) && i >= 0 && i < cap.passos.length ? i : 0;
