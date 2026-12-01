@@ -1,9 +1,7 @@
-/* O atributo hidden precisa vencer qualquer "display" definido abaixo */
 [hidden] { display: none !important; }
 
 #jogo { position: fixed; inset: 0; overflow: hidden; background: #000; user-select: none; -webkit-user-select: none; }
 
-/* ---------- cenário (imagem opcional em static/img/cenarios/<nome>.webp; sem imagem, vale o degradê) ---------- */
 .palco {
   position: absolute; inset: 0;
   background: var(--img, none) center / cover no-repeat, var(--grad, linear-gradient(#1a070b, #0b0305));
@@ -12,14 +10,16 @@
 .palco[data-cenario="lipari-dia"]          { --grad: linear-gradient(#7fb4c9 0, #d9c8a0 58%, #5b7a63 100%); }
 .palco[data-cenario="rochedo-entardecer"]  { --grad: linear-gradient(#3b2a52 0, #b8574a 55%, #2a1a1f 100%); }
 .palco[data-cenario="casinha-noite"]       { --grad: linear-gradient(#0a1030 0, #2a1a3a 60%, #3a1a14 100%); }
+.palco[data-cenario="casinha-incendio"]    { --grad: linear-gradient(#1a0505 0, #7a2a0e 55%, #d9741e 100%); }
+.palco[data-cenario="cutscene_penhasco"]   { --grad: linear-gradient(#0a1030 0, #1c2a4a 55%, #05080f 100%); }
+.palco[data-cenario="preto"]               { --grad: #000; }
+.palco[data-cenario="preto"]::after        { display: none; }
 
-/* ---------- sprite (static/img/personagens/<id>.webp; se faltar o arquivo, some sozinho) ---------- */
 .sprite { position: absolute; bottom: 0; height: 88%; max-width: 60vw; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,.6)); }
 .sprite[data-pos="esq"]    { left: 5%; }
 .sprite[data-pos="dir"]    { right: 5%; }
 .sprite[data-pos="centro"] { left: 50%; transform: translateX(-50%); }
 
-/* ---------- HUD ---------- */
 .hud { position: absolute; top: .75rem; right: .75rem; z-index: 5; display: flex; gap: .5rem; }
 .hud__btn {
   font: inherit; font-size: 1rem; line-height: 1.2; color: var(--creme); text-decoration: none; cursor: pointer;
@@ -27,7 +27,6 @@
 }
 .hud__btn:hover { color: var(--ouro-claro); border-color: var(--ouro); }
 
-/* ---------- caixa de texto ---------- */
 .caixa {
   position: absolute; left: 50%; bottom: clamp(.75rem, 3vh, 2rem); transform: translateX(-50%); z-index: 3;
   width: min(1000px, 94vw); min-height: clamp(140px, 26vh, 220px); padding: 1.3rem 1.6rem 1.5rem;
@@ -44,7 +43,6 @@
 .caixa__seta { position: absolute; right: 1.1rem; bottom: .6rem; color: var(--ouro); animation: quicar 1s ease-in-out infinite; }
 @keyframes quicar { 50% { transform: translateY(4px); opacity: .5; } }
 
-/* ---------- escolhas ---------- */
 .escolhas {
   position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); z-index: 4;
   width: min(680px, 92vw); display: grid; gap: .8rem;
@@ -56,7 +54,6 @@
 }
 .opcao:hover, .opcao:focus-visible { background: var(--vinho-vivo); color: #fff; transform: translateY(-2px); }
 
-/* ---------- cartela de capítulo / fim ---------- */
 .cartela {
   position: absolute; inset: 0; z-index: 20; display: grid; place-content: center; justify-items: center; gap: .6rem; text-align: center;
   background: radial-gradient(circle at 50% 45%, #2a0b12 0, var(--noite) 75%); animation: entrar .8s ease both;

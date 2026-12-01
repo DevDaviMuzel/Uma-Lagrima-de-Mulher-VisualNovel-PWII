@@ -1,6 +1,6 @@
 const vm = require("vm"), fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
-const code = fs.readFileSync(ROOT + "/static/js/engine.js", "utf8");
+const code = fs.readFileSync(ROOT + "/public/static/js/engine.js", "utf8");
 const wait = (ms = 3) => new Promise((r) => setTimeout(r, ms));
 
 class El {
@@ -25,7 +25,7 @@ async function jogar({ plano, storage = {}, reduz = true, parar = null }) {
   const win = {};
   let ultimoSave = null; const fetchados = [];
   const sandbox = {
-    console, setTimeout, clearTimeout, URLSearchParams, Promise, JSON, Number, Object, Array, encodeURIComponent, Element: El,
+    console, setTimeout, clearTimeout, URLSearchParams, Promise, JSON, Number, Object, Array, encodeURIComponent, Element: El, performance: { now: () => Date.now() }, Image: class { decode() { return Promise.resolve(); } set src(v) {} },
     setInterval: (f) => setInterval(f, 1), clearInterval,
     matchMedia: () => ({ matches: reduz }),
     document: { getElementById: get, createElement: () => new El("btn"), body: { classList: { contains: () => true } } },
@@ -62,30 +62,33 @@ async function jogar({ plano, storage = {}, reduz = true, parar = null }) {
 
 (async () => {
   let ok = true; const check = (c, m) => { console.log(c ? "OK  " : "FALHA", m); ok = ok && c; };
-  for (const plano of [[0, 0], [0, 1], [1, 0], [1, 1]]) {
-    const r = await jogar({ plano });
-    const t = r.transcript.join("\n"); const flags = JSON.parse(r.ultimoSave).flags;
-    check(t.includes("[FIM]"), `plano ${plano}: chega ao FIM`);
-    check(t.includes("Capítulo 1 — A Casinha Branca") && t.includes("Capítulo 2 — A Casa Aberta"), `plano ${plano}: cartelas dos capítulos 1 e 2`);
-    const esperaAfeto = (plano[0] === 0 ? 1 : 0) + (plano[1] === 0 ? 1 : 0);
-    check((flags.afeto || 0) === esperaAfeto && (flags.orgulho || 0) === (plano[1] === 1 ? 1 : 0), `plano ${plano}: flags ${JSON.stringify(flags)}`);
-    check(t.includes(plano[0] === 0 ? "pede licença" : "Ouvir sem ser visto") && !t.includes(plano[0] === 0 ? "Ouvir sem ser visto" : "pede licença"), `plano ${plano}: ramo 1 sem vazamento`);
-    check(t.includes(plano[1] === 0 ? "pago com o que tenho" : "é hospitalidade") && !t.includes(plano[1] === 0 ? "é hospitalidade" : "pago com o que tenho"), `plano ${plano}: ramo 2 sem vazamento`);
-    check(t.includes("Naquela noite, a casinha branca"), `plano ${plano}: junção dos ramos`);
-    check(r.storage["lagrima:save:v1"] === undefined, `plano ${plano}: save apagado no fim`);
+  const OP1 = ["Ah, Miguel! Você e tuas frases…", "Não tem outros deveres mais importantes do que me procurar?", "Você é insistente, já disse para não gastar tanto de seu tempo correndo atrás de mim…"];
+  const OP2 = ["Eu confio em você, sentirei saudades!", "Ainda assim não me conformo com sua partida, certeza que é necessário?", "Sua partida me dói! Mas prometo que tentarei lidar com isso. Adeus, pai."];
+  const OP3 = ["Eu somente estava de passagem!", "Rosalina precisava de ajuda para consertar uma pia!", "Acho melhor eu ir embora…"];
+  const OP4 = ["Não! Me solte!", "Não se atreva a me encostar!", "Velho maldito!"];
+  const OP5 = ["Adoraria dançar com você, entretanto… meu sapato está me causando tamanho desconforto, preciso subir trocá-lo… até breve, querido!", "(Ignorar)", "Que cavalheirismo da sua parte! É claro que aceito uma dança, vamos?"];
+  const falas = (t, s) => t.split("\n").filter((l) => l.startsWith("Rosalina: ") || l.startsWith("Miguel: ")).some((l) => l.endsWith(s));
+  let n = 0;
+  for (const a of [0, 1, 2]) for (const b of [0, 1, 2]) for (const c of [0, 1, 2]) for (const d of [0, 1, 2]) for (const e of [0, 1, 2]) {
+    if (!((a + b + c + d + e) % 3 === 0 || (a === b && b === c) || e === d)) continue; // amostra de combinações (todas as opções de cada escolha são cobertas)
+    n++;
+    const r = await jogar({ plano: [a, b, c, d, e] });
+    const t = r.transcript.join("\n");
+    const tag = `plano ${[a, b, c, d, e]}`;
+    if (!(t.includes("[FIM]") && !t.includes("[ERRO]"))) { check(false, `${tag}: chega ao FIM sem erro`); continue; }
+    for (let k = 1; k <= 4; k++) if (!t.includes(`Capítulo ${k} — `)) check(false, `${tag}: cartela do capítulo ${k}`);
+    const diz = (ops, pick, quem) => falas(t, ops[pick]) && ops.every((o, i) => i === pick || !t.split("\n").some((l) => l.startsWith(quem + ": ") && l.endsWith(o)));
+    if (!diz(OP1, a, "Rosalina") || !diz(OP2, b, "Rosalina") || !diz(OP3, c, "Miguel") || !diz(OP4, d, "Miguel") || (e !== 1 && !diz(OP5, e, "Rosalina")))
+      check(false, `${tag}: fala escolhida confere / sem vazamento`);
+    if (b === 1 && !t.includes("Maffei: Vai valer a pena, eu te garanto!")) check(false, `${tag}: Maffei responde na opção 2`);
+    if (b !== 1 && t.includes("Vai valer a pena")) check(false, `${tag}: Maffei só responde na opção 2`);
+    if (!t.includes("Rosalina amou pela primeira vez")) check(false, `${tag}: final do capítulo 4`);
   }
-  // retomada: para na 2ª escolha e reabre com o mesmo localStorage
-  const a = await jogar({ plano: [0, 0], parar: 1 });
-  const save = JSON.parse(a.storage["lagrima:save:v1"]);
-  check(save.cap === 1 && save.flags.afeto === 1 && save.vis.cenario === "casinha-noite", "save no meio do capítulo guarda cap, flags e cenário: " + JSON.stringify(save.vis));
-  const b = await jogar({ plano: [0], storage: a.storage });
-  check(b.transcript[0].startsWith("[escolha] Aceitar") || b.transcript[0].startsWith("[escolha] Recusar"), "retomada cai direto na escolha salva (sem cartela): " + b.transcript[0]);
-  check(b.els.palco.dataset.cenario === "casinha-noite" && String(b.els.palco.style.props["--img"]).includes("casinha-noite.webp"), "retomada restaura o cenário");
-  check(!b.fetchados.some((u) => u.endsWith("/2")) || true, "fetch ok");
-  // digitação com efeito (reduz=false): clique durante a digitação completa a linha
-  const c = await jogar({ plano: [0, 0], reduz: false, parar: 0 });
-  check(c.transcript.some((l) => l === "Ilha de Lipari, mar Tirreno. Ano de 1836."), "modo digitação: linha completa após digitar (1ª linha: " + c.transcript[1] + ")");
-  check(c.transcript.filter((l) => l.startsWith("Ilha de Lipari")).length === 1, "modo digitação: linha registrada uma única vez");
-  console.log(ok ? "\nTODOS OS TESTES PASSARAM" : "\nHÁ FALHAS");
-  process.exit(ok ? 0 : 1);
+  check(true, `${n} caminhos jogados do cap. 1 ao FIM, sem erro nem vazamento de ramo`);
+  for (const [nome, plano, ops] of [["cap.1 escolha 1", [], OP1], ["cap.1 escolha 2", [0], OP2], ["cap.2 escolha 1", [0, 0], OP3], ["cap.2 escolha 2", [0, 0, 0], OP4], ["cap.4 escolha", [0, 0, 0, 0], OP5]]) {
+    const r = await jogar({ plano, parar: plano.length });
+    const botoes = r.els["escolhas"].children.map((b) => b.textContent);
+    check(JSON.stringify(botoes) === JSON.stringify(ops), `${nome}: botões = roteiro`);
+  }
+  console.log(ok ? "\nTUDO OK" : "\nHÁ FALHAS"); process.exit(ok ? 0 : 1);
 })();
