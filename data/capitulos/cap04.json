@@ -4,7 +4,7 @@
   "titulo": "Aniversário de Rosalina",
   "proximo": null,
   "passos": [
-    {"t": "cenario", "nome": "salao-napoles"},
+    {"t": "cenario", "nome": "casaRosalina"},
     {"t": "musica", "arq": "tema3.mp3"},
     {"t": "narra", "txt": "Meses se passam, e enquanto Miguel tentava em vão seguir em frente na pequena ilha, Rosalina vivia uma vida de luxo em Nápoles cercada de festas e bailes."},
     {"t": "narra", "txt": "Aniversário de Rosalina."},
@@ -22,10 +22,15 @@
     {"t": "narra", "txt": "(Rosalina parte para seu quarto, cansada de lidar com seus pretendentes barulhentos)"},
 
     {"t": "narra", "txt": "(Maffei escuta barulhos nos arbustos da área externa e antes que consiga ao menos reagir… Miguel avança como um predador no pescoço de seu mais odiado óbice)"},
+    {"t": "cenario", "nome": "noite"},
     {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Velho amaldiçoado! Mau! Ambicioso! És o único obstáculo de minha ventura! És a minha asa negra! O meu pesadelo! A minha raiva! A minha desgraça! O meu ódio! O meu mal! O meu crime! Morra!"},
+    {"t": "musica", "fade": 10},
     {"t": "narra", "txt": "(Maffei debate por alguns instantes, até finalmente dar seu último suspiro em direção ao vazio. Miguel cospe no corpo já desalmado do velho para só aí fugir se abrigando em meio às sombras, satisfeito por finalmente suplantar seu maior incômodo)"},
     
+    
+    
     {"t": "narra", "txt": "(Rosalina passou os ultimos dias deitada refletindo, triste pela morte do pai. Incrédula, tentava não pensar muito em Maffei… De repente, escutou alguém batendo em sua janela… E, para sua surpresa, era Miguel. Ele adentrou o quarto, sorrindo como nunca havia visto antes)"},
+    {"t": "musica", "arq": "fim.mp3"},
     {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Oh, Rosalina! Como sou feliz em ver-te mais uma vez!"},
     {"t": "fala", "quem": "Rosalina", "p": "rosalina", "pos": "esq", "txt": "M-Miguel?! O que faz aqui? Era pra você estar morto!"},
     {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Eu sobrevivi, minha querida!"},
@@ -36,8 +41,14 @@
     {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "M-Mas não pode ser, Rosalina… Só pode estar brincando, não podes morrer ainda! (Miguel entra em desespero e começa a chorar) Temos tanto o que viver, nosso futuro nos reserva tantos momentos, tantas flores… Não me abandone!"},
     {"t": "fala", "quem": "Rosalina", "p": "rosalina", "pos": "esq", "txt": "Adeus… Não se entristeça, meu anjo… Se agracie por nossos momentos compartilhados! Partirei lisonjeada por te ter ao meu lado! "},
     {"t": "narra", "txt": "(Rosalina começa a fingir falta de ar e se deita, imóvel.)"},
-    {"t": "narra", "txt": "(Rosalina começa a fingir falta de ar e se deita, imóvel.)"},
-
+    {"t": "narra", "txt": "(Miguel se aproxima desesperado e se acomoda ao seu lado, chorando.)"},
+    {"t": "sprite"},
+    {"t": "cenario", "nome": "cutscene_final"},
+    {"t": "narra", "txt": "(Passam-se minutos e Miguel para de se mexer, Rosalina já impaciente com o tempo que sua encenação tem durado pergunta:)"},
+    {"t": "fala", "quem": "Rosalina", "p": "", "pos": "", "txt": "Miguel... não partes?... (Ela se levanta convencida que ele apenas desmaiou ou dormiu)"},
+    {"t": "fala", "quem": "Rosalina", "p": "", "pos": "esq", "txt": "Miguel? (Diz aproximando sua mão do peito de Miguel… Sem batimentos. Ela se espanta)"},
+    {"t": "narra", "txt": "(Miguel estava morto. Então, uma lágrima cristalina e santa, desprendendo-se do coração, rolou pura pelas faces da mulher. Chorou! Rosalina amou pela primeira vez — aquele cadáver.)"},
+    {"t": "musica", "fade": 1},
 
     {"t": "fim"}
   ]

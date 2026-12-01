@@ -1,5 +1,6 @@
 // Motor da visual novel: busca o capítulo em /api/capitulos/<id> e executa os passos em ordem.
 // Passos: cenario | sprite | musica | sfx | narra | fala | escolha | flag | ir | fim
+// musica: {"arq": "x.mp3"} toca | {} para na hora | {"fade": 8} baixa o volume em 8 s e para.
 // Progresso (capítulo, passo, flags, visual) fica em localStorage — sem banco de dados.
 (() => {
   "use strict";
@@ -13,6 +14,7 @@
   const CHAVE_MUDO = "lagrima:mudo";
   const PRIMEIRO_CAPITULO = 1;
   const MS_POR_LETRA = 24;
+  const VOLUME_MUSICA = 0.35;
   const reduzMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const $ = (id) => document.getElementById(id);
@@ -95,18 +97,42 @@
   function tentarMusica() {
     if (ui.musica.getAttribute("src") && ui.musica.paused) ui.musica.play().catch(() => {});
   }
+  let fadeTimer = null; // fade-out da música em andamento (null = nenhum)
+  function cancelarFade() {
+    if (fadeTimer !== null) { clearInterval(fadeTimer); fadeTimer = null; }
+  }
+  function pararMusica() {
+    cancelarFade();
+    const m = ui.musica;
+    if (m.getAttribute("src")) { m.pause(); m.removeAttribute("src"); m.load(); }
+    delete m.dataset.arq;
+  }
+  // Baixa o volume aos poucos durante `seg` segundos e então para a música.
+  // Usa o relógio (não contagem de ticks), então termina no tempo certo mesmo com a aba em segundo plano.
+  function sumirMusica(seg) {
+    const m = ui.musica;
+    if (!m.getAttribute("src") || m.paused) return pararMusica();
+    cancelarFade();
+    const v0 = m.volume, t0 = performance.now(), dur = seg * 1000;
+    fadeTimer = setInterval(() => {
+      const t = Math.min(1, (performance.now() - t0) / dur);
+      if (t >= 1) return pararMusica();
+      m.volume = v0 * (1 - t) ** 2; // curva quadrática: o volume cai de forma mais natural ao ouvido que a linear
+    }, 50);
+  }
   function tocarMusica(arq) {
     const m = ui.musica;
     if (!arq) {
-      if (m.getAttribute("src")) { m.pause(); m.removeAttribute("src"); m.load(); }
-      delete m.dataset.arq;
+      // durante um fade, outras atualizações visuais (cenário/sprite) não podem cortar a música
+      if (fadeTimer === null) pararMusica();
       return;
     }
+    cancelarFade();
     if (m.dataset.arq !== arq) {
       m.dataset.arq = arq;
       m.src = `${BASE_STATIC}audio/${encodeURIComponent(arq)}`;
-      m.volume = 0.35;
     }
+    m.volume = VOLUME_MUSICA; // também restaura o volume se uma música nova entrar no meio de um fade
     tentarMusica();
   }
   function tocarSfx(arq) {
@@ -261,7 +287,10 @@
       switch (p.t) {
         case "cenario": E.vis.cenario = p.nome || null; aplicarVisual(); break;
         case "sprite": E.vis.sprite = p.p ? { p: p.p, pos: p.pos } : null; aplicarVisual(); break;
-        case "musica": E.vis.musica = p.arq || null; aplicarVisual(); break;
+        case "musica":
+          E.vis.musica = p.arq || null; // salvo já como "sem música": se recarregar durante o fade, volta em silêncio
+          if (!p.arq && Number(p.fade) > 0) sumirMusica(Number(p.fade)); else aplicarVisual();
+          break;
         case "sfx": tocarSfx(p.arq); break;
         case "flag": Object.assign(E.flags, p.set); break;
         case "ir":

@@ -16,7 +16,7 @@ PADRAO = re.compile(r"^cap(\d{2,3})\.json$")
 CAMPOS = {
     "cenario": ("nome",),
     "sprite": (),    # sem "p" remove o sprite da tela
-    "musica": (),    # sem "arq" para a música
+    "musica": (),    # sem "arq" para a música; com "fade" (segundos) ela some aos poucos
     "sfx": ("arq",),
     "narra": ("txt",),
     "fala": ("quem", "txt"),
@@ -135,6 +135,12 @@ def validar(cap, cid=None):
             erros.append(f'Passo {n} (fala): "quem" deve ser um texto não vazio.')
         if t == "fala" and "p" in p and not isinstance(p["p"], str):
             erros.append(f'Passo {n} (fala): "p" deve ser texto.')
+        if t == "musica" and "fade" in p:
+            f = p["fade"]
+            if isinstance(f, bool) or not isinstance(f, (int, float)) or not 0 < f <= 120:
+                erros.append(f'Passo {n} (musica): "fade" deve ser um número de segundos maior que 0 (máx. 120).')
+            elif p.get("arq"):
+                erros.append(f'Passo {n} (musica): "fade" só vale para parar a música; tire o "arq".')
         if t == "flag" and "set" in p:
             if not isinstance(p["set"], dict):
                 erros.append(f'Passo {n} (flag): "set" deve ser um objeto.')

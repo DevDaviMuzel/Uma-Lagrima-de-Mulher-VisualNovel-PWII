@@ -26,7 +26,7 @@
     {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Ei! Me solte!"},
    
     {"t": "ir", "vai": "penhasco"},
-    {"r": "penhasco", "t": "cenario", "nome": "cena1"},
+    {"r": "penhasco", "t": "cenario", "nome": "noite"},
     {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "Garoto infeliz, pobre imundo, o que fazia perto de minha filha!"},
     {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Me largue, senhor! O senhor entendeu tudo errado!"},
     {"t": "fala", "quem": "Pai de Rosalina", "p": "maffei", "pos": "", "txt": "Seu maldito! Eu vou acabar com você agora, darei um fim nesse romance idiota de vocês dois!"},

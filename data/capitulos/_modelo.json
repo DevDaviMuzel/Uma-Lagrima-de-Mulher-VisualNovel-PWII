@@ -10,6 +10,7 @@
     {"t": "narra", "txt": "Texto de narração (aparece em itálico, sem nome)."},
     {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Fala de personagem. 'p' (sprite) e 'pos' (esq|centro|dir) são opcionais."},
     {"t": "sfx", "arq": "onda.mp3"},
+    {"t": "musica", "fade": 8, "_ajuda": "Sem 'arq' + 'fade' (segundos): a música baixa o volume aos poucos e para. Sem 'fade': para na hora."},
     {"t": "flag", "set": {"visitou_casa": 1}},
     {"t": "escolha", "pergunta": "Pergunta opcional exibida na caixa", "opcoes": [
       {"txt": "Opção A", "soma": {"afeto": 1}, "vai": "a"},
