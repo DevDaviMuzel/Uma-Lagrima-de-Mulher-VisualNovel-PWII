@@ -9,7 +9,7 @@
     {"t": "fala", "quem": "Rosalina", "p": "rosalinapensando", "pos": "esq", "txt": "(No fim, acredito que não valha muito eu ficar com Miguel. Principalmente após a conversa com papai.)"},
     {"t": "fala", "quem": "Rosalina", "p": "rosalinapensando", "pos": "esq", "txt": "(O amor de Miguel por mim é admirável, porém, tal sentimento toma minha maior ambição… a liberdade.)"},
     {"t": "fala", "quem": "Rosalina", "p": "rosalinapensando", "pos": "esq", "txt": "(Preciso me casar com um homem de classe para que assim consiga viajar ao mundo. Miguel não chega nem perto disso.)"},
-    {"t": "fala", "quem": "Miguel", "txt": "Rosalina, aí está você! Te procurei por todo lugar!"},
+    {"t": "fala", "quem": "Miguel", "p": "miguel", "pos": "dir", "txt": "Rosalina, aí está você! Te procurei por todo lugar!"},
     {"t": "sprite", "p": "rosalina", "pos": "esq"},
     {"t": "fala", "quem": "Rosalina", "p": "rosalinarindo", "pos": "esq", "txt": "Miguel! Que surpresa, não pensei que estava a procurar-me."},
     {"t": "fala", "quem": "Miguel", "p": "miguelindignado", "pos": "dir", "txt": "Não devias estar surpresa. Afinal, busco-te a todo instante!"},
