@@ -1,15 +1,11 @@
-// Motor da visual novel: busca o capítulo em /api/capitulos/<id> e executa os passos em ordem.
-// Passos: cenario | sprite | musica | sfx | narra | fala | escolha | flag | ir | fim
-// musica: {"arq": "x.mp3"} toca | {} para na hora | {"fade": 8} baixa o volume em 8 s e para.
-// Progresso (capítulo, passo, flags, visual) fica em localStorage — sem banco de dados.
 (() => {
   "use strict";
 
   const RAIZ = document.getElementById("jogo");
   if (!RAIZ) return;
 
-  const BASE_API = RAIZ.dataset.api;       // "/api/capitulos/"
-  const BASE_STATIC = RAIZ.dataset.static; // "/static/"
+  const BASE_API = RAIZ.dataset.api;       
+  const BASE_STATIC = RAIZ.dataset.static; 
   const CHAVE_SAVE = "lagrima:save:v1";
   const CHAVE_MUDO = "lagrima:mudo";
   const PRIMEIRO_CAPITULO = 1;
@@ -25,10 +21,8 @@
   };
 
   const visualVazio = () => ({ cenario: null, sprite: null, musica: null });
-  // modo: bloqueado | digitando | aguardando | escolha | fim
   const E = { cap: null, passos: [], rotulos: Object.create(null), i: 0, flags: {}, vis: visualVazio(), modo: "bloqueado", timer: null, mudo: false };
 
-  /* ---------------- armazenamento ---------------- */
   function salvar() {
     try { localStorage.setItem(CHAVE_SAVE, JSON.stringify({ v: 1, cap: E.cap.id, i: E.i, flags: E.flags, vis: E.vis })); } catch (_) {}
   }
@@ -41,7 +35,6 @@
   }
   function apagarSave() { try { localStorage.removeItem(CHAVE_SAVE); } catch (_) {} }
 
-  /* ---------------- visual e áudio ---------------- */
   function aplicarVisual() {
     const v = E.vis;
     ui.palco.dataset.cenario = v.cenario || "";
@@ -50,12 +43,11 @@
     tocarMusica(v.musica);
   }
 
-  // Troca de sprite sem "fantasma": o antigo some na hora e o novo só aparece (já na posição certa) depois de carregado e decodificado.
   let seqSprite = 0;
   const urlSprite = (p) => `${BASE_STATIC}img/personagens/${encodeURIComponent(p)}.webp`;
   function aplicarSprite(s) {
     const img = ui.sprite;
-    const minha = ++seqSprite; // invalida carregamentos anteriores ainda pendentes
+    const minha = ++seqSprite;
     if (!s) {
       delete img.dataset.p;
       img.removeAttribute("src");
@@ -63,7 +55,7 @@
       return;
     }
     const pos = s.pos || "centro";
-    if (img.dataset.p === s.p && img.getAttribute("src")) { // mesmo personagem: só muda de lado
+    if (img.dataset.p === s.p && img.getAttribute("src")) {
       img.dataset.pos = pos;
       img.hidden = false;
       return;
@@ -75,29 +67,28 @@
     const pronto = new Image();
     pronto.src = url;
     const mostrar = () => {
-      if (minha !== seqSprite) return; // chegou outro sprite enquanto este carregava
+      if (minha !== seqSprite) return;
       img.dataset.pos = pos;
       img.src = url;
       img.hidden = false;
     };
-    const falhou = () => { if (minha === seqSprite) img.hidden = true; }; // arquivo ainda não existe
+    const falhou = () => { if (minha === seqSprite) img.hidden = true; };
     if (typeof pronto.decode === "function") pronto.decode().then(mostrar, falhou);
     else { pronto.onload = mostrar; pronto.onerror = falhou; }
   }
 
-  // Baixa os sprites do capítulo de antemão, para a troca ser instantânea.
   const pre = new Set();
   function precarregarSprites(passos) {
     for (const p of passos) {
       if (typeof p.p === "string" && p.p && !pre.has(p.p)) { pre.add(p.p); new Image().src = urlSprite(p.p); }
     }
   }
-  ui.sprite.addEventListener("error", () => { ui.sprite.hidden = true; }); // arquivo ainda não existe
+  ui.sprite.addEventListener("error", () => { ui.sprite.hidden = true; });
 
   function tentarMusica() {
     if (ui.musica.getAttribute("src") && ui.musica.paused) ui.musica.play().catch(() => {});
   }
-  let fadeTimer = null; // fade-out da música em andamento (null = nenhum)
+  let fadeTimer = null;
   function cancelarFade() {
     if (fadeTimer !== null) { clearInterval(fadeTimer); fadeTimer = null; }
   }
@@ -107,8 +98,6 @@
     if (m.getAttribute("src")) { m.pause(); m.removeAttribute("src"); m.load(); }
     delete m.dataset.arq;
   }
-  // Baixa o volume aos poucos durante `seg` segundos e então para a música.
-  // Usa o relógio (não contagem de ticks), então termina no tempo certo mesmo com a aba em segundo plano.
   function sumirMusica(seg) {
     const m = ui.musica;
     if (!m.getAttribute("src") || m.paused) return pararMusica();
@@ -117,13 +106,12 @@
     fadeTimer = setInterval(() => {
       const t = Math.min(1, (performance.now() - t0) / dur);
       if (t >= 1) return pararMusica();
-      m.volume = v0 * (1 - t) ** 2; // curva quadrática: o volume cai de forma mais natural ao ouvido que a linear
+      m.volume = v0 * (1 - t) ** 2;
     }, 50);
   }
   function tocarMusica(arq) {
     const m = ui.musica;
     if (!arq) {
-      // durante um fade, outras atualizações visuais (cenário/sprite) não podem cortar a música
       if (fadeTimer === null) pararMusica();
       return;
     }
@@ -132,7 +120,7 @@
       m.dataset.arq = arq;
       m.src = `${BASE_STATIC}audio/${encodeURIComponent(arq)}`;
     }
-    m.volume = VOLUME_MUSICA; // também restaura o volume se uma música nova entrar no meio de um fade
+    m.volume = VOLUME_MUSICA;
     tentarMusica();
   }
   function tocarSfx(arq) {
@@ -147,7 +135,6 @@
     ui.mudo.setAttribute("aria-pressed", String(E.mudo));
   }
 
-  /* ---------------- interface ---------------- */
   function limparCaixa() {
     clearInterval(E.timer);
     ui.texto.textContent = "";
@@ -200,7 +187,6 @@
     ui.cartela.hidden = false;
   }
 
-  /* ---------------- texto ---------------- */
   function mostrarLinha(p) {
     clearInterval(E.timer);
     ui.escolhas.hidden = true;
@@ -263,7 +249,6 @@
     executar();
   }
 
-  /* ---------------- fluxo ---------------- */
   function saltar(rotulo) {
     if (!(rotulo in E.rotulos)) { erro(`Rótulo inexistente: "${rotulo}".`); return false; }
     E.i = E.rotulos[rotulo];
@@ -279,7 +264,6 @@
     return true;
   }
 
-  // Executa passos "invisíveis" até parar em um que espera o jogador (fala/narra/escolha) ou terminar.
   function executar() {
     for (let guarda = 0; guarda < 5000; guarda++) {
       const p = E.passos[E.i];
@@ -288,7 +272,7 @@
         case "cenario": E.vis.cenario = p.nome || null; aplicarVisual(); break;
         case "sprite": E.vis.sprite = p.p ? { p: p.p, pos: p.pos } : null; aplicarVisual(); break;
         case "musica":
-          E.vis.musica = p.arq || null; // salvo já como "sem música": se recarregar durante o fade, volta em silêncio
+          E.vis.musica = p.arq || null;
           if (!p.arq && Number(p.fade) > 0) sumirMusica(Number(p.fade)); else aplicarVisual();
           break;
         case "sfx": tocarSfx(p.arq); break;
@@ -352,7 +336,6 @@
     if (E.modo === "aguardando") { E.i += 1; executar(); }
   }
 
-  /* ---------------- eventos ---------------- */
   RAIZ.addEventListener("click", (e) => { if (!e.target.closest("button, a")) avancar(); });
   addEventListener("keydown", (e) => {
     if (e.target instanceof Element && e.target.closest("button, a")) return;
@@ -363,7 +346,7 @@
     }
     if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") { e.preventDefault(); avancar(); }
   });
-  addEventListener("pointerdown", tentarMusica); // autoplay: tenta de novo no primeiro toque
+  addEventListener("pointerdown", tentarMusica);
 
   ui.mudo.addEventListener("click", (e) => {
     E.mudo = !E.mudo;
@@ -376,7 +359,6 @@
     if (confirm("Recomeçar do início? O progresso salvo será apagado.")) location.href = `${location.pathname}?novo=1`;
   });
 
-  /* ---------------- início ---------------- */
   try { E.mudo = localStorage.getItem(CHAVE_MUDO) === "1"; } catch (_) {}
   aplicarMudo();
 

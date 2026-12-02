@@ -1,25 +1,20 @@
-/* ---------- fundo: foto em parallax ---------- */
 .cenario { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #2a0a0c; }
 .camada { position: absolute; will-change: transform; }
 
-/* a foto é maior que a tela; mover o cursor desloca a camada (margem = -4vmax) */
 .camada--foto {
   inset: -4vmax;
   background: url("../img/fundo.webp") 60% 50% / cover no-repeat;
   transform: translate3d(calc(var(--mx, 0) * 2.4vmax), calc(var(--my, 0) * 2.4vmax), 0);
 }
-/* luz quente que segue o cursor */
 .camada--luz {
   inset: 0; mix-blend-mode: screen;
   background: radial-gradient(circle 380px at var(--px, 50%) var(--py, 40%), rgba(255,214,140,.16), transparent 70%);
 }
-/* escurece o centro e as bordas para o título e o botão se destacarem */
 .cenario::after {
   content: ""; position: absolute; inset: 0;
   background: radial-gradient(ellipse at 50% 55%, rgba(12,2,4,.45) 0, rgba(12,2,4,.12) 50%, rgba(0,0,0,.55) 100%);
 }
 
-/* ---------- conteúdo do menu ---------- */
 .menu {
   position: relative; z-index: 1; min-height: 100svh;
   display: grid; place-content: center; justify-items: center;
@@ -36,7 +31,6 @@
   text-shadow: 0 2px 10px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.8);
 }
 
-/* ---------- botão Jogar ---------- */
 .btn-jogar {
   position: relative; display: block; margin-top: .75rem; text-decoration: none;
   width: clamp(150px, 25vw, 350px);
@@ -45,9 +39,6 @@
 }
 .btn-jogar img { display: block; width: 100%; height: auto; }
 
-/* faixa de brilho que atravessa a fita.
-   A própria imagem do botão serve de máscara: o feixe cobre o botão inteiro,
-   mas só aparece onde o desenho tem pixels opacos, então segue o contorno da fita. */
 .btn-jogar::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(105deg, transparent 35%, rgba(255,236,190,.8) 50%, transparent 65%);

@@ -1,9 +1,3 @@
-"""Carregamento e validação dos capítulos (data/capitulos/capNN.json).
-
-Uso na linha de comando (rode SEMPRE depois de editar um capítulo):
-    python capitulos.py                      -> valida todos os capNN.json
-    python capitulos.py caminho/arquivo.json -> valida arquivos específicos
-"""
 import json
 import re
 import sys
@@ -12,11 +6,10 @@ from pathlib import Path
 PASTA = Path(__file__).resolve().parent / "data" / "capitulos"
 PADRAO = re.compile(r"^cap(\d{2,3})\.json$")
 
-# tipo de passo -> campos obrigatórios
 CAMPOS = {
     "cenario": ("nome",),
-    "sprite": (),    # sem "p" remove o sprite da tela
-    "musica": (),    # sem "arq" para a música; com "fade" (segundos) ela some aos poucos
+    "sprite": (),   
+    "musica": (),    
     "sfx": ("arq",),
     "narra": ("txt",),
     "fala": ("quem", "txt"),
@@ -25,7 +18,7 @@ CAMPOS = {
     "ir": ("vai",),
     "fim": (),
 }
-BLOQUEIA = {"narra", "fala", "escolha", "fim"}  # passos que esperam o jogador
+BLOQUEIA = {"narra", "fala", "escolha", "fim"} 
 
 
 class CapituloInvalido(Exception):
@@ -59,7 +52,7 @@ def _sucessores(passos, rot, k):
 
 
 def _ciclo_sem_pausa(passos, rot):
-    estado = {}  # 1 = visitando, 2 = concluído
+    estado = {} 
 
     def visita(k):
         if k >= len(passos) or passos[k]["t"] in BLOQUEIA:
@@ -99,7 +92,7 @@ def validar(cap, cid=None):
     if not all(isinstance(p, dict) for p in passos):
         return erros + ["Todo passo deve ser um objeto {...}."], avisos
 
-    rot = {}  # rótulo -> índice (0-based)
+    rot = {} 
     for n, p in enumerate(passos, 1):
         if "r" in p:
             if not _texto(p["r"]):
@@ -174,7 +167,6 @@ def validar(cap, cid=None):
     if erros:
         return erros, avisos
 
-    # --- análise de fluxo (só com a estrutura válida) ---
     if _ciclo_sem_pausa(passos, rot):
         erros.append("Há um laço infinito de passos sem fala/narração/escolha (ex.: 'ir' que volta a si mesmo).")
         return erros, avisos

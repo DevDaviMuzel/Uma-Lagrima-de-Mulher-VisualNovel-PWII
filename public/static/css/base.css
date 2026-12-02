@@ -22,7 +22,6 @@ body:not(.carregado) { overflow: hidden; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--ouro-claro); outline-offset: 6px; }
 
-/* ---------- tela de carregamento: vinho na taça ---------- */
 #carregando {
   position: fixed; inset: 0; z-index: 100;
   display: grid; place-content: center; justify-items: center; gap: 1rem;
@@ -46,7 +45,6 @@ a { color: inherit; }
 .garrafa__rotulo { fill: var(--creme); opacity: .9; }
 .garrafa__lacre  { fill: var(--vinho-vivo); }
 
-/* A garrafa começa quase deitada e vai se levantando enquanto esvazia */
 .garrafa {
   transform-box: view-box; transform-origin: 0 0;
   transform: translate(150px, 140px) rotate(215deg);

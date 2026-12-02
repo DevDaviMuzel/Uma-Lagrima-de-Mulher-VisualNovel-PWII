@@ -46,10 +46,10 @@
     {"t": "narra", "txt": "Miguel soca o rosto de Maffei que, tomado por ódio, chuta Miguel em direção às ondas."},
     {"t": "ir", "vai": "cutscene"},
     {"r": "queda_3", "t": "fala", "quem": "Miguel", "p": "miguelraiva", "pos": "dir", "txt": "Velho maldito!"},
+    {"t": "cenario", "nome": "cutscene_penhasco"},
     {"t": "narra", "txt": "Miguel e Maffei entram em uma luta corporal intensa. Ensopados de suor e chuva, a luta culmina em Miguel sendo jogado pelo penhasco."},
     {"t": "ir", "vai": "cutscene"},
     {"r": "cutscene", "t": "sprite"},
-    {"t": "cenario", "nome": "cutscene_penhasco"},
     {"t": "narra", "txt": "Maffei, de costas, vê Miguel despencar do precipício."},
     {"t": "fim"}
   ]
